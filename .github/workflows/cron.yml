@@ -1,0 +1,17 @@
+name: 自動実行テスト
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 実行確認
+        run: |
+          echo "イベント=${{ github.event_name }}"
+          date -u
